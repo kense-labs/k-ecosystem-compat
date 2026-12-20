@@ -1,4 +1,4 @@
-namespace core;
+namespace ecosystem_compat_core;
 
 import std;
 

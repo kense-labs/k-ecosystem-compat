@@ -1,7 +1,7 @@
 namespace ecosystem_compat;
 
 import std;
-import .internal.core;
+import .internal.ecosystem_compat_core;
 
 struct CompatMatrix {
     ok:               bool = false,
@@ -16,7 +16,7 @@ fn compat_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn test_versions(min_ver: i64, max_ver: i64, compilers: const i64[:], n: i64) -> CompatMatrix {
-    if !core::valid_span(min_ver, max_ver) || n <= 0 || n > compilers.len {
+    if !ecosystem_compat_core::valid_span(min_ver, max_ver) || n <= 0 || n > compilers.len {
         return CompatMatrix { ok: false, rc: 1, .. };
     }
     var hits: i64 = 0;
