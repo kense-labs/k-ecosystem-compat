@@ -1,0 +1,8 @@
+{
+  "scope": "编译器工具链兼容矩阵校验器，验证包要求的 [min_ver, max_ver] 区间与候选编译器版本集合的交集覆盖数。",
+  "domain": "编译器版本范围、倒置区间与兼容命中数共 16 组兼容矩阵验证。",
+  "mutant": [
+    "        if compilers[i] >= min_ver && compilers[i] <= max_ver { hits += 1; }",
+    "        if compilers[i] >= min_ver { hits += 1; }"
+  ]
+}
