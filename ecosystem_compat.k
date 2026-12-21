@@ -9,13 +9,13 @@ struct CompatMatrix {
     compatible_count: i64  = 0,
 }
 
-fn compat_diagnostic(rc: i64) -> const u8[:] {
+inline fn compat_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_compiler_version_range"; }
     return "no_compatible_compiler_in_matrix";
 }
 
-fn test_versions(min_ver: i64, max_ver: i64, compilers: const i64[:], n: i64) -> CompatMatrix {
+inline fn test_versions(min_ver: i64, max_ver: i64, compilers: const i64[:], n: i64) -> CompatMatrix {
     if !ecosystem_compat_core::valid_span(min_ver, max_ver) || n <= 0 || n > compilers.len {
         return CompatMatrix { ok: false, rc: 1, .. };
     }
